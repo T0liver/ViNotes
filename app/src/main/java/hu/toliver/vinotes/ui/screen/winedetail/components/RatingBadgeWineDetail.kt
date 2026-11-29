@@ -34,7 +34,7 @@ fun RatingBadgeWineDetail(rating: Int) {
                 modifier = Modifier.size(12.dp),
             )
             Text(
-                text = "★ $rating",
+                text = "$rating",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
