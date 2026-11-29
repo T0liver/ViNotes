@@ -40,6 +40,16 @@ interface WineDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(wines: List<WineEntity>)
 
+    /**
+     * One-off repair for wines stored as RED under 1.0.x colour parsing but rosé in the catalogue.
+     * Updates only the colour column when the row is still the old RED fallback.
+     */
+    @Query("""
+        UPDATE wines SET colour = 'ROSE'
+        WHERE id IN (:ids) AND colour = 'RED'
+    """)
+    suspend fun repairMisclassifiedRoseColours(ids: List<String>): Int
+
     @Update
     suspend fun update(wine: WineEntity)
 
