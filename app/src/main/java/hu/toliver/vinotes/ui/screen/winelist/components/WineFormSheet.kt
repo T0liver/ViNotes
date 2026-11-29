@@ -39,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import hu.toliver.vinotes.R
+import hu.toliver.vinotes.domain.WineYears
 import hu.toliver.vinotes.domain.model.Wine
 import hu.toliver.vinotes.domain.model.enums.WineColour
 import hu.toliver.vinotes.domain.model.enums.WineSweetness
@@ -76,6 +77,7 @@ fun WineFormSheet(
     var description by rememberSaveable(formKey) { mutableStateOf(editingWine?.description ?: "") }
 
     var showDeleteDialog by rememberSaveable(formKey) { mutableStateOf(false) }
+    var showYearError by rememberSaveable(formKey) { mutableStateOf(false) }
 
     val isDirty = isWineFormDirty(
         editingWine = editingWine,
@@ -170,13 +172,27 @@ fun WineFormSheet(
             }
 
             item {
+                val yearErrorMessage = stringResource(
+                    R.string.invalid_wine_year,
+                    WineYears.MIN_YEAR,
+                    WineYears.maxYear(),
+                )
                 OutlinedTextField(
                     value = year,
-                    onValueChange = { year = it },
+                    onValueChange = {
+                        year = filterWineYearInput(it)
+                        showYearError = false
+                    },
                     label = { Text(stringResource(R.string.year_req)) },
                     modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
+                    isError = showYearError,
+                    supportingText = if (showYearError) {
+                        { Text(yearErrorMessage) }
+                    } else {
+                        null
+                    },
                 )
             }
 
@@ -287,10 +303,14 @@ fun WineFormSheet(
 
             item {
                 val isValid = name.isNotBlank() && producer.isNotBlank()
-                    && year.toIntOrNull() != null && grape.isNotBlank()
+                    && isWineFormYearInRange(year) && grape.isNotBlank()
 
                 Button(
                     onClick = {
+                        if (!isWineFormYearInRange(year)) {
+                            showYearError = true
+                            return@Button
+                        }
                         val wine = Wine(
                             id = editingWine?.id ?: UUID.randomUUID().toString(),
                             name = name,
@@ -310,11 +330,6 @@ fun WineFormSheet(
                             image = editingWine?.image ?: "",
                         )
                         onSave(wine, isNew)
-                        scope.launch {
-                            allowSheetHide = true
-                            sheetState.hide()
-                            allowSheetHide = false
-                        }
                     },
                     modifier = Modifier
                         .fillMaxWidth()
