@@ -2,6 +2,17 @@
 
 All notable changes to ViNotes are documented in this file.
 
+## [1.1.1] — 2026-11-29
+
+Bug-fix release merging PRs #39–#42.
+
+### Fixed
+
+- **#35** — Saving an out-of-range year in Add/Edit wine no longer dismisses the sheet while leaving a full-screen scrim blocking touches; Year field accepts digits only (#39).
+- **#37** — Dashboard loading spinner no longer sticks on Dark theme cold start (#40).
+- **#36** — Catalogue rosé wines incorrectly stored as RED after 1.0.x upgrade are repaired on catalogue import (#41).
+- **#38** — Wine detail rating shows a single star; Hungarian Stats **Újra innám (%)**, shortened heatmap weekday header labels, and **Schiller** colour chip spelling (#42).
+
 ## [1.1.0] — 2026-11-26
 
 Bug-fix and polish release merging PRs #24–#31.
