@@ -16,6 +16,7 @@ import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -61,6 +62,17 @@ class DashboardViewModelTest {
         assertFalse(viewModel.state.value.isLoading)
         assertTrue(viewModel.state.value.recentTastings.isEmpty())
         assertEquals(0, viewModel.state.value.totalWines)
+    }
+
+    @Test
+    fun clearsLoadingWithoutWaitingOnPreferences() = runTest {
+        every { getAppPreferences() } returns flow { }
+
+        val viewModel = createViewModel()
+
+        assertFalse(viewModel.state.value.isLoading)
+        assertEquals(0, viewModel.state.value.totalWines)
+        assertTrue(viewModel.state.value.recentTastings.isEmpty())
     }
 
     @Test

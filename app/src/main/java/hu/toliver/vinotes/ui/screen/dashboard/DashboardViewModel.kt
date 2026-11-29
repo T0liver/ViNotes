@@ -106,12 +106,22 @@ class DashboardViewModel @Inject constructor(
         observeJob = viewModelScope.launch {
             _state.update { it.copy(isLoading = true, errorMessage = null) }
 
+            launch {
+                getAppPreferences().collect { prefs ->
+                    _state.update {
+                        it.copy(
+                            username = prefs.username,
+                            showWelcomeDialog = !prefs.welcomeShown,
+                        )
+                    }
+                }
+            }
+
             try {
                 combine(
                     getRecentTastings(limit = 5),
                     getDashboardStats(),
-                    getAppPreferences(),
-                ) { tastings, stats, prefs ->
+                ) { tastings, stats ->
                     _state.update {
                         it.copy(
                             isLoading = false,
@@ -120,8 +130,6 @@ class DashboardViewModel @Inject constructor(
                             totalTastings = stats.totalTastings,
                             averageRating = stats.averageRating,
                             topRegion = stats.topRegion,
-                            username = prefs.username,
-                            showWelcomeDialog = !prefs.welcomeShown,
                         )
                     }
                 }.collect()
