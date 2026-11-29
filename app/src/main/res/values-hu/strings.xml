@@ -188,7 +188,7 @@
     <string name="set_to_default">Visszaállítás alapértelmezettre</string>
     <string name="set_username">Felhasználónév beállítása</string>
     <string name="settings">Beállítások</string>
-    <string name="shiller">Siller</string>
+    <string name="shiller">Schiller</string>
     <string name="simple">Egyszerű</string>
     <string name="soft">Lágy</string>
     <string name="solid">Tömör</string>
@@ -256,7 +256,7 @@
     <string name="wines">Borok</string>
     <string name="wines_by_colour">Borok szín szerint</string>
     <string name="would_drink_again">Innád újra?</string>
-    <string name="would_drink_again_percentage">Újrainná (%)</string>
+    <string name="would_drink_again_percentage">Újra innám (%)</string>
     <string name="would_drink_again_tick">✓ Újra innám</string>
     <string name="would_not_drink_again_tick">✗ Nem innám újra</string>
     <string name="year">Év</string>
@@ -277,10 +277,10 @@
     <string-array name="heatmap_weekday_labels">
         <item>H</item>
         <item>K</item>
-        <item>Sze</item>
+        <item>Sz</item>
         <item>Cs</item>
         <item>P</item>
-        <item>Szo</item>
+        <item>Sz</item>
         <item>V</item>
     </string-array>
     <string name="invalid_wine_year">Adj meg %1$d és %2$d közötti évet.</string>
