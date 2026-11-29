@@ -47,6 +47,16 @@ class WineRepositoryImpl @Inject constructor(
 
     override suspend fun insertAll(wines: List<Wine>, fromCatalog: Boolean): Result<Unit> = runCatching {
         dao.insertAll(wines.map { it.toEntity(isFromCatalog = fromCatalog) })
+        if (fromCatalog) {
+            val roseCatalogIds = wines
+                .asSequence()
+                .filter { it.colour == WineColour.ROSE }
+                .map { it.id }
+                .toList()
+            if (roseCatalogIds.isNotEmpty()) {
+                dao.repairMisclassifiedRoseColours(roseCatalogIds)
+            }
+        }
     }
 
     override suspend fun updateAll(wines: List<Wine>, fromCatalog: Boolean): Result<Unit> = runCatching {
